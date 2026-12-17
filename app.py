@@ -9,17 +9,13 @@ from gensim.models import KeyedVectors
 from sklearn.decomposition import PCA
 
 
-# --------------------------------
-# PAGE CONFIGURATION
-# --------------------------------
-
 st.set_page_config(
     page_title="Word Relationship Explorer",
     page_icon="🧠",
     layout="wide"
 )
 
-st.title("🧠 Word Relationship Explorer")
+st.title(" Word Relationship Explorer")
 
 st.write(
     "Explore semantic relationships between words "
@@ -31,9 +27,8 @@ st.caption(
 )
 
 
-# --------------------------------
 # MODEL LOADING
-# --------------------------------
+
 
 BASE_DIR = Path(__file__).parent
 
@@ -49,9 +44,8 @@ def load_vectors(model_path):
     return KeyedVectors.load(str(model_path))
 
 
-# --------------------------------
 # MODEL SELECTION
-# --------------------------------
+
 
 st.sidebar.title("Model Settings")
 
@@ -80,10 +74,7 @@ st.sidebar.metric(
     vectors.vector_size
 )
 
-
-# --------------------------------
 # FEATURES
-# --------------------------------
 
 tab1, tab2, tab3, tab4 = st.tabs([
     "Similar Words",
@@ -93,9 +84,9 @@ tab1, tab2, tab3, tab4 = st.tabs([
 ])
 
 
-# =================================
+
 # TAB 1: SIMILAR WORDS
-# =================================
+
 
 with tab1:
 
@@ -143,10 +134,7 @@ with tab1:
                 hide_index=True
             )
 
-
-# =================================
 # TAB 2: WORD SIMILARITY
-# =================================
 
 with tab2:
 
@@ -194,10 +182,7 @@ with tab2:
                 f"Similarity between **{word1}** and **{word2}**"
             )
 
-
-# =================================
 # TAB 3: WORD ANALOGY
-# =================================
 
 with tab3:
 
@@ -278,9 +263,7 @@ with tab3:
             )
 
 
-# =================================
 # TAB 4: EMBEDDING VISUALIZATION
-# =================================
 
 with tab4:
 
@@ -376,9 +359,6 @@ with tab4:
             )
 
 
-# --------------------------------
-# FOOTER
-# --------------------------------
 
 st.divider()
 
